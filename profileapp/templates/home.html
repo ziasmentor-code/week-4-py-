@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - User Profile System{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <h1>Welcome to User Profile System</h1>
+    <p>
+        Easily create and manage user profiles. Upload avatars, add bios, and keep track of phone numbers. 
+        Navigate to the profile page to see all users or add new profiles.
+    </p>
+    <a href="{% url 'profile' %}">
+        <button>Go to Profile Page</button>
+    </a>
+</div>
+{% endblock %}

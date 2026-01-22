@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - User Profile System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>User Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="bio" placeholder="Bio" required>
+        <input type="text" name="phone" placeholder="Phone" required>
+        <input type="file" name="avatar" required>
+        <button type="submit">Save</button>
+    </form>
+
+    {% for p in profiles %}
+    <div class="profile-card">
+        <img src="{{ p.avatar.url }}" alt="Avatar">
+        <div>
+            <p><b>Name:</b> {{ p.name }}</p>
+            <p><b>Bio:</b> {{ p.bio }}</p>
+            <p><b>Phone:</b> {{ p.phone }}</p>
+            <a href="{% url 'delete_profile' p.id %}" 
+               onclick="return confirm('Are you sure?');"
+               style="color:white; background:red; padding:5px 10px; border-radius:5px; text-decoration:none;">
+               Delete
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+{% endblock %}
